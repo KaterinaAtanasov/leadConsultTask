@@ -15,6 +15,8 @@ export class HomePage extends BasePage {
   readonly coreValuesAndVisionOption: Locator = this.page.locator('#menu-item-7957 > a');
   readonly universalloaderOption:Locator = this.page.locator('#menu-item-9255 > a');
   readonly etsaOption:Locator = this.page.locator('#menu-item-8802 > a');
+  readonly businessPartnersOption:Locator = this.page.locator('#menu-item-8087 > a');
+  readonly technicalPartnersOption: Locator = this.page.locator('#menu-item-8083 > a');
 
   constructor(page: Page) {
     super(page);
