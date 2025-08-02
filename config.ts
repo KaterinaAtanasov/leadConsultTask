@@ -1,5 +1,5 @@
 export const config = {
   baseUrl: 'https://www.leadconsult.eu',
   browserType: 'chromium',
-  headless: true,
+  headless: false,
 };

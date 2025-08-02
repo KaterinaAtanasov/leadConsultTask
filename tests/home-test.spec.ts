@@ -1,21 +1,22 @@
 import { test } from './baseTest';         
 import { expect } from '@playwright/test';   
-import { Header } from '../pages/HomePage';
+import { HomePage } from '../pages/HomePage';
+import { BasePage } from '../pages/BasePage';
 
-test.describe('Home/Header Page', () => {
+test.describe('Home Page Navigation', () => {
   test('should have title and show the main heading', async ({ page }) => {
-    const header = new Header(page);
+    const homePage = new HomePage(page);
 
     // Navigate to the home page
-    await header.navigate();
+    await homePage.navigate();
 
     // Verify the title
-    const title = await header.getTitle();
+    const title = await homePage.getTitle();
     expect(await page.title()).toBe('LEAD Consult - ETRM | Energy Digitalisation| Energy IT Consulting');
 
     // Verify that the main heading text is visible
-    const isTextVisible = await header.isTextVisible('LEAD BY EXAMPLE');
-    expect(isTextVisible).toBeTruthy();
+    const headerText = await homePage.getHeaderText();
+    expect(headerText).toBe('LEAD BY EXAMPLE');
   });
 });
 

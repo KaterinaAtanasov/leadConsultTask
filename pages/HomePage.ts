@@ -1,7 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
-export class Header extends BasePage {
+export class HomePage extends BasePage {
   readonly homeBtn: Locator = this.page.locator('#menu-item-6360 > a');
   readonly aboutUsBtn: Locator = this.page.locator('#menu-item-5815 > a');
   readonly servicesBtn: Locator = this.page.locator('#menu-item-6363 > a');
@@ -11,6 +11,10 @@ export class Header extends BasePage {
   readonly careersBtn: Locator = this.page.locator('#menu-item-6153 > a');
   readonly newsRoomBtn: Locator = this.page.locator('#menu-item-7959 > a');
   readonly contactUsBtn: Locator = this.page.locator('nav >> text=Contact');
+  readonly ourCompanyOption: Locator = this.page.locator('#menu-item-7956 > a');
+  readonly coreValuesAndVisionOption: Locator = this.page.locator('#menu-item-7957 > a');
+  readonly universalloaderOption:Locator = this.page.locator('#menu-item-9255 > a');
+  readonly etsaOption:Locator = this.page.locator('#menu-item-8802 > a');
 
   constructor(page: Page) {
     super(page);
@@ -21,8 +25,10 @@ export class Header extends BasePage {
   }
 
   async gotoAboutUs() {
-    await this.aboutUsBtn.click();
-  }
+  await this.aboutUsBtn.waitFor({ state: 'visible' });
+  await this.aboutUsBtn.click();
+}
+
 
   async gotoServices() {
     await this.servicesBtn.click();

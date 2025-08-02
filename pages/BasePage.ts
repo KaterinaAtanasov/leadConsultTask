@@ -4,9 +4,11 @@ import { logger } from '../utils/logger';
 
 export class BasePage {
   readonly page: Page;
+  readonly headerText: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.headerText = this.page.locator('h1.heading_title, h2.heading_title');
     logger.info('BasePage initialized');
   }
 
@@ -105,5 +107,17 @@ export class BasePage {
         logger.info(`Clicked menu path: ${menuPath.join(' > ')} (index ${visibleIndex})`);
       }
     }
+  }
+
+  /**
+ * Returns the text content of the first visible main heading
+ */
+async getHeaderText(): Promise<string> {
+    const header = this.headerText.first();
+    if (await header.isVisible()) {
+      const text = await header.textContent();
+      if (text) return text.trim();
+    }
+    throw new Error('Heading (h1.heading_title or h2.heading_title) not found or not visible on the page');
   }
 }
