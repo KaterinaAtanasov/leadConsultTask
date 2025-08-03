@@ -12,8 +12,9 @@ test.describe('Services Page Navigation', () => {
     customersPage = new CustomersPage(page);
     await homePage.navigate();
   });
-  test('should navigate to Cusromers and verify title and heading', async ({ page }) => {
-
+  test('should navigate to Cusromers and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.gotoCusromers();
 
     await expect(page).toHaveURL(/customers/);
@@ -26,4 +27,4 @@ test.describe('Services Page Navigation', () => {
     const headerText = await customersPage.getHeaderText();
     expect(headerText?.toLowerCase()).toContain('our customers');
   });
-  });
+});

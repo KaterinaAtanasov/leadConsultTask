@@ -13,8 +13,9 @@ test.describe('Careers Page Navigation', () => {
     await homePage.navigate();
   });
 
-  test('should navigate to Careers and verify title and heading', async ({ page }) => {
-
+  test('should navigate to Careers and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.gotoCareers();
 
     await expect(page).toHaveURL(/careers/);

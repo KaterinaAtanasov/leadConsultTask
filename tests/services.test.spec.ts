@@ -13,7 +13,9 @@ test.describe('Services Page Navigation', () => {
     await homePage.navigate();
   });
 
-  test('should navigate to Services and verify title and heading', async ({ page }) => {
+  test('should navigate to Services and verify title and heading', async ({
+    page,
+  }) => {
     // Click "Services" menu item
     await homePage.gotoServices();
 
@@ -32,4 +34,3 @@ test.describe('Services Page Navigation', () => {
     expect(headerText?.toLowerCase()).toContain('our services');
   });
 });
-

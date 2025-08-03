@@ -26,8 +26,8 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-      baseURL: customConfig.baseUrl,
-      headless: customConfig.headless,
+    baseURL: customConfig.baseUrl,
+    headless: customConfig.headless,
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
@@ -38,37 +38,49 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], headless: customConfig.headless, baseURL: customConfig.baseUrl },
+      use: {
+        ...devices['Desktop Chrome'],
+        headless: customConfig.headless,
+        baseURL: customConfig.baseUrl,
+      },
     },
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'], headless: customConfig.headless, baseURL: customConfig.baseUrl },
+      use: {
+        ...devices['Desktop Firefox'],
+        headless: customConfig.headless,
+        baseURL: customConfig.baseUrl,
+      },
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'], headless: customConfig.headless, baseURL: customConfig.baseUrl },
+      use: {
+        ...devices['Desktop Safari'],
+        headless: customConfig.headless,
+        baseURL: customConfig.baseUrl,
+      },
     },
   ],
 
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
+  /* Test against mobile viewports. */
+  // {
+  //   name: 'Mobile Chrome',
+  //   use: { ...devices['Pixel 5'] },
+  // },
+  // {
+  //   name: 'Mobile Safari',
+  //   use: { ...devices['iPhone 12'] },
+  // },
 
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
+  /* Test against branded browsers. */
+  // {
+  //   name: 'Microsoft Edge',
+  //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
+  // },
+  // {
+  //   name: 'Google Chrome',
+  //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+  // },
 
   /* Run your local dev server before starting the tests */
   // webServer: {

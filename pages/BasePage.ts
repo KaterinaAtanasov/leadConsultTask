@@ -64,18 +64,18 @@ export class BasePage {
   }
 
   /**
- * Clicks the nth visible element (default: first) matching the given text, within an optional selector scope.
- * @param text The link or button text to match
- * @param options Optional: { scope?: string, visibleIndex?: number }
- *   - scope: CSS or XPath selector to scope the search 
- *   - visibleIndex: 0-based index if multiple visible elements match (default 0)
- */
+   * Clicks the nth visible element (default: first) matching the given text, within an optional selector scope.
+   * @param text The link or button text to match
+   * @param options Optional: { scope?: string, visibleIndex?: number }
+   *   - scope: CSS or XPath selector to scope the search
+   *   - visibleIndex: 0-based index if multiple visible elements match (default 0)
+   */
   /**
    * Clicks the nth visible element matching the given text, within an optional selector scope.
    */
   async clickByText(
     text: string,
-    options?: { scope?: string; visibleIndex?: number }
+    options?: { scope?: string; visibleIndex?: number },
   ): Promise<void> {
     const { scope = '', visibleIndex = 0 } = options || {};
     let locator;
@@ -85,7 +85,9 @@ export class BasePage {
       locator = this.page.locator(`text="${text}"`);
     }
     await locator.nth(visibleIndex).click();
-    logger.info(`Clicked ${visibleIndex + 1}-th visible element with text "${text}" in scope "${scope}"`);
+    logger.info(
+      `Clicked ${visibleIndex + 1}-th visible element with text "${text}" in scope "${scope}"`,
+    );
   }
 
   /**
@@ -93,7 +95,7 @@ export class BasePage {
    */
   async clickMenuPath(
     menuPath: string[],
-    options?: { scope?: string; visibleIndex?: number }
+    options?: { scope?: string; visibleIndex?: number },
   ): Promise<void> {
     const { scope = '', visibleIndex = 0 } = options || {};
     let context = scope ? this.page.locator(scope) : this.page;
@@ -104,24 +106,34 @@ export class BasePage {
         context = locator.nth(visibleIndex).locator('..');
       } else {
         await locator.nth(visibleIndex).click();
-        logger.info(`Clicked menu path: ${menuPath.join(' > ')} (index ${visibleIndex})`);
+        logger.info(
+          `Clicked menu path: ${menuPath.join(' > ')} (index ${visibleIndex})`,
+        );
       }
     }
   }
 
   /**
- * Returns the text content of the first visible main heading
- */
-async getHeaderText(): Promise<string> {
-  const selectors = ['h1.heading_title', 'h2.heading_title', 'h1.page-title', 'h2.page-title', 'h1', 'h2'];
-  for (const sel of selectors) {
-    const header = this.page.locator(sel).first();
-    if (await header.isVisible()) {
-      const text = await header.textContent();
-      if (text) return text.trim();
+   * Returns the text content of the first visible main heading
+   */
+  async getHeaderText(): Promise<string> {
+    const selectors = [
+      'h1.heading_title',
+      'h2.heading_title',
+      'h1.page-title',
+      'h2.page-title',
+      'h1',
+      'h2',
+    ];
+    for (const sel of selectors) {
+      const header = this.page.locator(sel).first();
+      if (await header.isVisible()) {
+        const text = await header.textContent();
+        if (text) return text.trim();
+      }
     }
+    throw new Error(
+      'Heading (h1/h2 with heading_title or page-title) not found or not visible on the page',
+    );
   }
-  throw new Error('Heading (h1/h2 with heading_title or page-title) not found or not visible on the page');
-}
-
 }

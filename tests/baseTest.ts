@@ -1,4 +1,12 @@
-import { test as base, chromium, firefox, webkit, Browser, BrowserContext, Page } from '@playwright/test';
+import {
+  test as base,
+  chromium,
+  firefox,
+  webkit,
+  Browser,
+  BrowserContext,
+  Page,
+} from '@playwright/test';
 import { logger } from '../utils/logger';
 
 type TestFixtures = {

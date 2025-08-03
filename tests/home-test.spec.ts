@@ -1,5 +1,5 @@
-import { test } from './baseTest';         
-import { expect } from '@playwright/test';   
+import { test } from './baseTest';
+import { expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { BasePage } from '../pages/BasePage';
 
@@ -10,10 +10,11 @@ test.describe('Home Page Navigation', () => {
     await homePage.navigate();
 
     const title = await homePage.getTitle();
-    expect(await page.title()).toBe('LEAD Consult - ETRM | Energy Digitalisation| Energy IT Consulting');
+    expect(await page.title()).toBe(
+      'LEAD Consult - ETRM | Energy Digitalisation| Energy IT Consulting',
+    );
 
     const headerText = await homePage.getHeaderText();
     expect(headerText).toBe('LEAD BY EXAMPLE');
   });
 });
-

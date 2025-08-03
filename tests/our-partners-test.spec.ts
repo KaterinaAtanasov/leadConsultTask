@@ -11,7 +11,9 @@ test.describe('Our Partners Page Navigation', () => {
     await homePage.navigate();
   });
 
-  test('should navigate to Business Partners and verify title and heading', async ({ page }) => {
+  test('should navigate to Business Partners and verify title and heading', async ({
+    page,
+  }) => {
     const ourPartnersPage = new OurPartnersPage(page);
 
     await homePage.gotoOurPartners();
@@ -27,7 +29,9 @@ test.describe('Our Partners Page Navigation', () => {
     expect(headerText).toContain('Business Partners');
   });
 
-  test('should navigate to Technical Partners and verify title and heading', async ({ page }) => {
+  test('should navigate to Technical Partners and verify title and heading', async ({
+    page,
+  }) => {
     const ourPartnersPage = new OurPartnersPage(page);
 
     await homePage.gotoOurPartners();

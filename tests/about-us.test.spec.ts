@@ -12,7 +12,9 @@ test.describe('About Us Navigation', () => {
     await homePage.navigate();
   });
 
-  test('should navigate to Our Company and verify title, heading, and required words', async ({ page }) => {
+  test('should navigate to Our Company and verify title, heading, and required words', async ({
+    page,
+  }) => {
     const aboutUs = new AboutUsPage(page);
 
     await homePage.gotoAboutUs();
@@ -32,7 +34,9 @@ test.describe('About Us Navigation', () => {
     expect(hasTeamOrConsulting).toBeTruthy();
   });
 
-  test('should navigate to Core Values and Vision and verify title and heading', async ({ page }) => {
+  test('should navigate to Core Values and Vision and verify title and heading', async ({
+    page,
+  }) => {
     const aboutUs = new AboutUsPage(page);
 
     await homePage.gotoAboutUs();
@@ -45,6 +49,8 @@ test.describe('About Us Navigation', () => {
     expect(title).toMatch(/core values|vision|lead consult/i);
 
     const headerText = await aboutUs.getHeaderText();
-    expect(headerText?.toLowerCase()).toContain('lead core values, vision and mission statement');
+    expect(headerText?.toLowerCase()).toContain(
+      'lead core values, vision and mission statement',
+    );
   });
 });

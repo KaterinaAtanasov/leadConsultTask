@@ -1,9 +1,10 @@
 import { test } from './baseTest';
 import { expect } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { HomePage } from '../pages/HomePage';
 import { ContactPage } from '../pages/ContactPage';
 
-test.describe('Contact Page Navigation', () => {
+test.describe('Contact Page: Navigation and Form Submission', () => {
   let homePage: HomePage;
   let contactPage: ContactPage;
 
@@ -13,8 +14,9 @@ test.describe('Contact Page Navigation', () => {
     await homePage.navigate();
   });
 
-  test('should navigate to Contact and verify both headings and all form elements', async ({ page }) => {
-
+  test('should navigate to Contact and verify both headings and all form elements', async ({
+    page,
+  }) => {
     await homePage.gotoContactUs();
 
     await expect(page).toHaveURL(/contact/);
@@ -36,5 +38,35 @@ test.describe('Contact Page Navigation', () => {
     expect(await contactPage.emailInput.getAttribute('type')).toBe('email');
     expect(await contactPage.telInput.getAttribute('type')).toBe('tel');
     expect(await contactPage.sendButton.inputValue()).toBe('Send');
+  });
+
+  test('should show reCAPTCHA error if not checked, even after acceptance of terms', async ({
+    page,
+  }) => {
+    await homePage.gotoContactUs();
+
+    const name = faker.person.fullName();
+    const email = faker.internet.email();
+    const tel = '+359 8' + faker.number.int({ min: 70000000, max: 99999999 });
+
+    const message = faker.lorem.sentence();
+
+    await contactPage.fillContactForm(name, email, message, tel);
+
+    await contactPage.acceptTerms();
+
+    await contactPage.submitForm();
+
+    await expect(
+      contactPage.recaptchaError.or(contactPage.generalError),
+    ).toBeVisible();
+
+    if (await contactPage.recaptchaError.isVisible()) {
+      const text = await contactPage.recaptchaError.textContent();
+      expect(text?.toLowerCase()).toContain('not a robot');
+    } else if (await contactPage.generalError.isVisible()) {
+      const text = await contactPage.generalError.textContent();
+      expect(text).toContain('One or more fields have an error');
+    }
   });
 });

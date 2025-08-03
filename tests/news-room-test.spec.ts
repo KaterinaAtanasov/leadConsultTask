@@ -14,8 +14,9 @@ test.describe('NewsRoom Navigation', () => {
     await homePage.gotoNewsRoom();
   });
 
-  test('should navigate to News Articles and verify title and heading', async ({ page }) => {
-
+  test('should navigate to News Articles and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.newsOption.click();
 
     await expect(page).toHaveURL(/newsroom\/category\/articles/);
@@ -28,8 +29,9 @@ test.describe('NewsRoom Navigation', () => {
     expect(heading).toContain('News Articles');
   });
 
-  test('should navigate to Blog and verify title and heading', async ({ page }) => {
-
+  test('should navigate to Blog and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.leadBlockOption.click();
 
     await expect(page).toHaveURL(/newsroom\/category\/blog/);
@@ -42,8 +44,9 @@ test.describe('NewsRoom Navigation', () => {
     expect(heading).toContain('Blog');
   });
 
-  test('should navigate to Success Stories and verify title and heading', async ({ page }) => {
-
+  test('should navigate to Success Stories and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.successStoriesOption.click();
 
     await expect(page).toHaveURL(/newsroom\/category\/success/);
@@ -56,8 +59,9 @@ test.describe('NewsRoom Navigation', () => {
     expect(heading).toContain('Success Stories');
   });
 
-  test('should navigate to Whitepapers and verify title and heading', async ({ page }) => {
-
+  test('should navigate to Whitepapers and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.whitePapersOption.click();
 
     await expect(page).toHaveURL(/newsroom\/category\/whitepapers/);
@@ -70,7 +74,9 @@ test.describe('NewsRoom Navigation', () => {
     expect(heading).toContain('Whitepapers');
   });
 
-  test('should navigate to Case Studies and verify title and heading', async ({ page }) => {
+  test('should navigate to Case Studies and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.caseStudiesOption.click();
 
     await expect(page).toHaveURL(/newsroom\/category\/case-studies/);
@@ -83,8 +89,9 @@ test.describe('NewsRoom Navigation', () => {
     expect(heading).toContain('Case Studies');
   });
 
-  test('should navigate to Webinars and verify title and heading', async ({ page }) => {
-
+  test('should navigate to Webinars and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.webinarsOption.click();
 
     await expect(page).toHaveURL(/newsroom\/category\/webinars/);
@@ -97,8 +104,9 @@ test.describe('NewsRoom Navigation', () => {
     expect(heading).toContain('Webinars');
   });
 
-  test('should navigate to Events and verify title and heading', async ({ page }) => {
-
+  test('should navigate to Events and verify title and heading', async ({
+    page,
+  }) => {
     await homePage.eventsOption.click();
 
     await expect(page).toHaveURL(/newsroom\/category\/events/);
@@ -106,7 +114,7 @@ test.describe('NewsRoom Navigation', () => {
 
     const title = await newsRoom.getTitle();
     expect(title).toMatch(/events|lead consult/i);
-    
+
     const heading = await newsRoom.getHeaderText();
     expect(heading).toContain('Events');
   });
