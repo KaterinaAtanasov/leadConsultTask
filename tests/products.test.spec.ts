@@ -11,12 +11,11 @@ test.describe('Products Page Navigation', () => {
     await homePage.navigate();
   });
 
-  test('should navigate to Universal Loader and verify title and heading', async ({
-    page,
-  }) => {
+  test('should navigate to Universal Loader and verify title and heading', async ({ page }) => {
     const productsPage = new ProductsPage(page);
 
-    await homePage.gotoProducts();
+    await homePage.productsBtn.hover();
+    await expect(homePage.universalloaderOption).toBeVisible();
     await homePage.universalloaderOption.click();
 
     await expect(page).toHaveURL(/universal-loader/);
@@ -32,12 +31,11 @@ test.describe('Products Page Navigation', () => {
     );
   });
 
-  test('should navigate to ETSA and verify title and heading', async ({
-    page,
-  }) => {
+  test('should navigate to ETSA and verify title and heading', async ({ page }) => {
     const productsPage = new ProductsPage(page);
 
-    await homePage.gotoProducts();
+    await homePage.productsBtn.hover();
+    await expect(homePage.etsaOption).toBeVisible();
     await homePage.etsaOption.click();
 
     await expect(page).toHaveURL(/etsa/);
