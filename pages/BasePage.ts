@@ -113,11 +113,15 @@ export class BasePage {
  * Returns the text content of the first visible main heading
  */
 async getHeaderText(): Promise<string> {
-    const header = this.headerText.first();
+  const selectors = ['h1.heading_title', 'h2.heading_title', 'h1.page-title', 'h2.page-title', 'h1', 'h2'];
+  for (const sel of selectors) {
+    const header = this.page.locator(sel).first();
     if (await header.isVisible()) {
       const text = await header.textContent();
       if (text) return text.trim();
     }
-    throw new Error('Heading (h1.heading_title or h2.heading_title) not found or not visible on the page');
   }
+  throw new Error('Heading (h1/h2 with heading_title or page-title) not found or not visible on the page');
+}
+
 }
